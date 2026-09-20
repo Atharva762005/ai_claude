@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "VEO AI FREE FLOW - Unlimited Google Flow",
+  "version": "1.1.0",
+  "description": "Unlimited Google Flow - VEO Video generation and Nano Banana Image generation",
+  "externally_connectable": {
+    "matches": [
+      "https://veoaifree.com/*",
+      "https://www.veoaifree.com/*"
+    ]
+  },
+ "permissions": [
+  "cookies",
+  "storage",
+  "tabs",
+  "scripting",
+  "management",
+  "webNavigation",
+  "declarativeNetRequest"
+],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://veoaifree.com/*",
+        "https://www.veoaifree.com/*"
+      ],
+      "js": ["content-profile.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.google.com/*",
+        "https://labs.google/*",
+        "https://accounts.google.com/*",
+        "https://flow.google.com/*"
+      ],
+      "js": ["content-flow.js"],
+      "run_at": "document_idle"
+    },
+    {
+    "matches": ["<all_urls>"],
+    "css": ["style.css"],
+    "run_at": "document_start"
+  }
+  ],
+  "action": {
+    "default_title": "VEO AI FREE FLOW",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
